@@ -806,6 +806,28 @@ const INVEST_CONTACT_EMAIL = 'tesseract.ai.contact@gmail.com';
 const INVEST_ENDPOINT = 'https://formsubmit.co/ajax/tesseract.ai.contact@gmail.com';
 let lastLeadSummary = '';
 
+function toggleMobileNav(forceClose, ev) {
+  if (ev) ev.stopPropagation();
+  const drawer = document.getElementById('mobileDrawer');
+  const btn = document.getElementById('navToggle');
+  if (!drawer || !btn) return;
+  const isOpen = !drawer.hasAttribute('hidden');
+  if (forceClose || isOpen) {
+    drawer.setAttribute('hidden', '');
+    btn.setAttribute('aria-expanded', 'false');
+  } else {
+    drawer.removeAttribute('hidden');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+}
+
+function toggleMobileTooltip(el, ev) {
+  if (ev) ev.stopPropagation();
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('#csMenu .cs-info.open').forEach((n) => n.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+
 function toggleCustomSelect(forceClose, ev) {
   if (ev) ev.stopPropagation();
   const menu = document.getElementById('csMenu');
@@ -837,6 +859,11 @@ document.addEventListener('click', (e) => {
   const wrap = document.getElementById('investCustomSelect');
   if (wrap && !wrap.contains(e.target)) {
     toggleCustomSelect(true);
+    document.querySelectorAll('#csMenu .cs-info.open').forEach((n) => n.classList.remove('open'));
+  }
+  const navbar = document.querySelector('.navbar');
+  if (navbar && !navbar.contains(e.target)) {
+    toggleMobileNav(true);
   }
 });
 
@@ -997,7 +1024,7 @@ function updateNavHUD(idx) {
   const lbl = document.getElementById('hLabel');
   if (lbl && sec) lbl.textContent = sec.label;
   document.querySelectorAll('.h-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
-  document.querySelectorAll('.nav-links a').forEach((a) => {
+  document.querySelectorAll('.nav-links a, .mobile-drawer a').forEach((a) => {
     const target = (a.getAttribute('href') || '').replace('#', '');
     a.classList.toggle('active', sec && target === sec.id);
   });

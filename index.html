@@ -33,9 +33,22 @@
           <button type="button" class="lang-btn" id="langPt" onclick="setLanguage('pt-br')">PT</button>
           <button type="button" class="lang-btn" id="langEn" onclick="setLanguage('us-en')">EN</button>
         </div>
-        <a href="#investimento" class="btn btn-primary" data-i18n="nav.cta">Agendar Conversa</a>
+        <a href="#investimento" class="btn btn-primary nav-cta" data-i18n="nav.cta">Agendar Conversa</a>
+        <button type="button" class="nav-toggle" id="navToggle" onclick="toggleMobileNav(false, event)" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
+    <nav class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#historia" data-i18n="nav.historia" onclick="toggleMobileNav(true)">História</a>
+      <a href="#solucao" data-i18n="nav.solucao" onclick="toggleMobileNav(true)">Solução</a>
+      <a href="#comparativo" data-i18n="nav.comparativo" onclick="toggleMobileNav(true)">Comparativo</a>
+      <a href="#evidencias" data-i18n="nav.evidencias" onclick="toggleMobileNav(true)">Provas V11</a>
+      <a href="#demo" data-i18n="nav.demo" onclick="toggleMobileNav(true)">Demonstração</a>
+      <a href="#b2b" data-i18n="nav.b2b" onclick="toggleMobileNav(true)">B2B &amp; ROI</a>
+      <a href="#beneficios" data-i18n="nav.beneficios" onclick="toggleMobileNav(true)">Benefícios</a>
+      <a href="#investimento" data-i18n="nav.investimento" onclick="toggleMobileNav(true)">Investimento</a>
+    </nav>
   </header>
 
   <main id="hScroller" class="h-scroller">
@@ -734,7 +747,7 @@
                 <div class="cs-menu" id="csMenu" role="listbox" hidden>
                   <div class="cs-option selected" data-i18n-value="inv.opt1" data-value="Investimento Anjo / Pre-Seed / VC" onclick="selectCustomOption(this)">
                     <span class="cs-opt-text" data-i18n="inv.opt1">Investimento Anjo / Pre-Seed / VC</span>
-                    <span class="cs-info" tabindex="0" onclick="event.stopPropagation()">i
+                    <span class="cs-info" tabindex="0" onclick="toggleMobileTooltip(this, event)">i
                       <span class="cs-tooltip" data-i18n-html="inv.opt1_tip">
                         <strong>Investimento Anjo / Pre-Seed / VC</strong>
                         Aporte financeiro direto para financiar P&amp;D, engenharia e o treino do primeiro LLM real no Tesseract.
@@ -743,7 +756,7 @@
                   </div>
                   <div class="cs-option" data-i18n-value="inv.opt2" data-value="Programa Cloud / Créditos GPU / Fomento" onclick="selectCustomOption(this)">
                     <span class="cs-opt-text" data-i18n="inv.opt2">Programa Cloud / Créditos GPU / Fomento</span>
-                    <span class="cs-info" tabindex="0" onclick="event.stopPropagation()">i
+                    <span class="cs-info" tabindex="0" onclick="toggleMobileTooltip(this, event)">i
                       <span class="cs-tooltip" data-i18n-html="inv.opt2_tip">
                         <strong>Programa Cloud / Créditos GPU / Fomento</strong>
                         Apoio via créditos de GPU (A100/H100), programas de aceleração ou editais de P&amp;D sem diluição societária imediata.
@@ -752,7 +765,7 @@
                   </div>
                   <div class="cs-option" data-i18n-value="inv.opt3" data-value="Piloto Corporativo On-Premise" onclick="selectCustomOption(this)">
                     <span class="cs-opt-text" data-i18n="inv.opt3">Piloto Corporativo On-Premise</span>
-                    <span class="cs-info" tabindex="0" onclick="event.stopPropagation()">i
+                    <span class="cs-info" tabindex="0" onclick="toggleMobileTooltip(this, event)">i
                       <span class="cs-tooltip" data-i18n-html="inv.opt3_tip">
                         <strong>Piloto Corporativo On-Premise</strong>
                         Empresas interessadas em co-financiar ou testar uma implantação dedicada em ambiente próprio ou <em>appliance</em> físico após a validação.
@@ -761,7 +774,7 @@
                   </div>
                   <div class="cs-option" data-i18n-value="inv.opt4" data-value="Co-Desenvolvimento / Parceria Estratégica" onclick="selectCustomOption(this)">
                     <span class="cs-opt-text" data-i18n="inv.opt4">Co-Desenvolvimento / Parceria Estratégica</span>
-                    <span class="cs-info" tabindex="0" onclick="event.stopPropagation()">i
+                    <span class="cs-info" tabindex="0" onclick="toggleMobileTooltip(this, event)">i
                       <span class="cs-tooltip" data-i18n-html="inv.opt4_tip">
                         <strong>Co-Desenvolvimento / Parceria Estratégica</strong>
                         Empresas ou grupos que financiam parte da pesquisa e do treino para adaptar e validar o primeiro modelo em um setor específico (saúde, jurídico, financeiro ou indústria).
@@ -770,7 +783,7 @@
                   </div>
                   <div class="cs-option" data-i18n-value="inv.opt5" data-value="Parceria Científica / Acadêmica (ICTs)" onclick="selectCustomOption(this)">
                     <span class="cs-opt-text" data-i18n="inv.opt5">Parceria Científica / Acadêmica (ICTs)</span>
-                    <span class="cs-info" tabindex="0" onclick="event.stopPropagation()">i
+                    <span class="cs-info" tabindex="0" onclick="toggleMobileTooltip(this, event)">i
                       <span class="cs-tooltip" data-i18n-html="inv.opt5_tip">
                         <strong>Parceria Científica / Acadêmica (ICTs)</strong>
                         Cooperação com universidades, laboratórios ou bolsas de P&amp;D para curadoria de datasets (PT-BR/código), ablações e benchmarks independentes.
