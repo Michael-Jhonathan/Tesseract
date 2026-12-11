@@ -25,6 +25,7 @@
     "nav.beneficios": "Benefits",
     "nav.investimento": "Invest",
     "nav.cta": "Schedule a Call",
+    "hud.swipe_hint": "Swipe sideways to navigate",
 
     "hero.pill": "Tesseract V11 // 278.4M Parameters // 96 Logical Layers",
     "hero.h1": "Local, Ultra-Lightweight AI Without Memory Explosion",

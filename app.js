@@ -1048,8 +1048,17 @@ function stepSection(delta) {
 }
 
 let lastDemoActive = false;
+let swipeHintDismissed = false;
+
+function dismissSwipeHint() {
+  if (swipeHintDismissed) return;
+  swipeHintDismissed = true;
+  const hint = document.getElementById('mobileSwipeHint');
+  if (hint) hint.classList.add('hidden');
+}
 
 function updateNavHUD(idx) {
+  if (idx > 0) dismissSwipeHint();
   const sec = SECTION_NAMES[idx];
   const lbl = document.getElementById('hLabel');
   if (lbl && sec) lbl.textContent = sec.label;
