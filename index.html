@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tesseract — IA Local de Alta Densidade</title>
+  <link id="dynFavicon" rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgo=" />
+  <meta name="description" content="Arquitetura neural proprietária de alta densidade para inferência local ultraleve em CPU e GPU, sem explosão de memória e com privacidade total de dados." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <canvas id="brandTesseract" width="72" height="72"></canvas>
+        TESSERACT
+      </a>
+      <nav class="nav-links">
+        <a href="#historia" data-i18n="nav.historia">História</a>
+        <a href="#solucao" data-i18n="nav.solucao">Solução</a>
+        <a href="#comparativo" data-i18n="nav.comparativo">Comparativo</a>
+        <a href="#evidencias" data-i18n="nav.evidencias">Provas V11</a>
+        <a href="#demo" data-i18n="nav.demo">Demonstração</a>
+        <a href="#b2b" data-i18n="nav.b2b">B2B &amp; ROI</a>
+        <a href="#beneficios" data-i18n="nav.beneficios">Benefícios</a>
+        <a href="#investimento" data-i18n="nav.investimento">Investimento</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn" id="langPt" onclick="setLanguage('pt-br')">PT</button>
+          <button type="button" class="lang-btn" id="langEn" onclick="setLanguage('us-en')">EN</button>
+        </div>
+        <a href="#investimento" class="btn btn-primary" data-i18n="nav.cta">Agendar Conversa</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="hScroller" class="h-scroller">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill" data-i18n="hero.pill">Tesseract V11 // 278.4M Parâmetros // 96 Camadas Lógicas</span>
+          <h1 data-i18n="hero.h1">Inteligência Artificial Local, Ultraleve e Sem Explosão de Memória</h1>
+          <p data-i18n-html="hero.p">
+            O <strong>Tesseract V11</strong> substitui a força bruta das nuvens caras por uma arquitetura
+            neural proprietária de alta densidade: <strong>278.362.515 parâmetros</strong> com profundidade
+            efetiva de <strong>96 camadas lógicas</strong> em precisão nativa <code>FP32</code> e execução
+            local sem depender de servidores externos.
+          </p>
+          <div class="hero-actions">
+            <a href="#investimento" class="btn btn-primary" data-i18n="hero.btn1">Conversar sobre Investimento</a>
+            <a href="#evidencias" class="btn btn-outline" data-i18n="hero.btn2">Explorar Métricas do Modelo V11</a>
+          </div>
+          <div class="hero-kpis">
+            <div class="mini-kpi">
+              <div class="num" data-i18n="hero.kpi1_v">278.4M</div>
+              <div class="lbl" data-i18n="hero.kpi1_l">Parâmetros Ativos (FP32 Nativo)</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="num" data-i18n="hero.kpi2_v">96 Camadas</div>
+              <div class="lbl" data-i18n="hero.kpi2_l">Profundidade Lógica Efetiva</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="num" data-i18n="hero.kpi3_v">100.352</div>
+              <div class="lbl" data-i18n="hero.kpi3_l">Tokens de Vocabulário (0 NaNs)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-canvas-card">
+          <canvas id="tesseractHeroCanvas" width="480" height="360"></canvas>
+          <div class="canvas-hud">
+            <span>TESSERACT V11 // D4</span>
+            <span data-i18n="hero.canvas_hint">Arraste para rotacionar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="historia" class="section-tall">
+      <canvas id="storyTesseract" class="story-bg-canvas" width="1280" height="760" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:14px;">
+          <div class="sec-tag" data-i18n="hist.tag">01 // A Origem — Projeto Independente</div>
+          <h2 data-i18n="hist.h2">De uma Ideia Solo ao Tesseract</h2>
+          <p data-i18n-html="hist.p">
+            São <strong>mais de 1 ano e 6 meses de estudos e pesquisa independente</strong> conduzidos por
+            <strong>uma única pessoa</strong> — testando hipóteses matemáticas, descartando caminhos que não
+            escalavam e superando gargalos de GPU até chegar à V11 e V12.
+          </p>
+        </div>
+
+        <div class="story-kpis">
+          <div class="story-kpi">
+            <div class="k" data-i18n="hist.kpi1_k">Ciclo de Pesquisa</div>
+            <div class="v" data-i18n="hist.kpi1_v">+1,5 Anos</div>
+          </div>
+          <div class="story-kpi">
+            <div class="k" data-i18n="hist.kpi2_k">Autoria Técnica</div>
+            <div class="v" data-i18n="hist.kpi2_v">1 Fundador</div>
+          </div>
+          <div class="story-kpi">
+            <div class="k" data-i18n="hist.kpi3_k">Iterações do Núcleo</div>
+            <div class="v" data-i18n="hist.kpi3_v">V1 -&gt; V12</div>
+          </div>
+          <div class="story-kpi">
+            <div class="k" data-i18n="hist.kpi4_k">Governança</div>
+            <div class="v" data-i18n="hist.kpi4_v">Black-Box (.tenc)</div>
+          </div>
+        </div>
+
+        <div class="story-layout">
+          <div>
+            <div class="story-tabs" role="tablist">
+              <button class="story-tab active" onclick="selectStory(0)" data-i18n="hist.tab0">01 // Origem &amp; RWC</button>
+              <button class="story-tab" onclick="selectStory(1)" data-i18n="hist.tab1">02 // V1 — V3 (Superposição)</button>
+              <button class="story-tab" onclick="selectStory(2)" data-i18n="hist.tab2">03 // V4 — V8 &amp; 6.29M</button>
+              <button class="story-tab" onclick="selectStory(3)" data-i18n="hist.tab3">04 // V9 — V10 &amp; Mobile</button>
+              <button class="story-tab" onclick="selectStory(4)" data-i18n="hist.tab4">05 // V11 — V12</button>
+              <button class="story-tab" onclick="selectStory(5)" data-i18n="hist.tab5">06 // Produto &amp; Segurança</button>
+            </div>
+
+            <div class="story-viewport">
+              <div class="story-track" id="storyTrack">
+                <!-- Slide 0: Origem + Axiom-RWC -->
+                <div class="story-slide">
+                  <div class="tl-item">
+                    <div class="tl-date" data-i18n="hist.s0a_d">2025 // A Primeira Versão da Arquitetura (FCR &amp; Axiom)</div>
+                    <h3 data-i18n="hist.s0a_h">FCR (Fractal Cognitive Resonance): A Origem Fora do Padrão O(N^2)</h3>
+                    <p data-i18n-html="hist.s0a_p">
+                      A jornada começou com a arquitetura <strong>FCR (Fractal Cognitive Resonance)</strong> e os
+                      primeiros protótipos da linha <strong>Axiom</strong> — a versão inicial concebida para fugir do
+                      custo quadrático O(N^2) e da explosão de KV-Cache dos Transformers tradicionais, abrindo o
+                      caminho para memória constante O(1) em hardware comum.
+                    </p>
+                  </div>
+                  <div class="tl-item tl-discarded">
+                    <div class="tl-date" data-i18n-html="hist.s0b_d">
+                      Frente de Treino // Otimizador Axiom-RWC
+                      <span class="tl-badge">Descartado p/ Escala</span>
+                    </div>
+                    <h3 data-i18n="hist.s0b_h">Validação Rápida de Convergência — Substituído por AdamW no Treino Real</h3>
+                    <p data-i18n-html="hist.s0b_p">
+                      O otimizador próprio <strong>Axiom-RWC</strong> interceptava os gradientes por decomposição
+                      SVD (<em>low-rank</em>), descartando ruído e atualizando apenas as direções principais — o que
+                      reduzia em ~97% a VRAM do otimizador. Ele foi excelente para <strong>validar a convergência da
+                      arquitetura</strong> em hardware limitado, mas a compressão <em>low-rank</em> restringia a
+                      capacidade de ajuste fino em escala; por isso, nos treinos reais adotamos o <strong>AdamW</strong>.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Slide 1: V1 - V3 Superposição -->
+                <div class="story-slide">
+                  <div class="tl-item tl-discarded">
+                    <div class="tl-date" data-i18n-html="hist.s1a_d">
+                      Tesseract V1 — V2 // Superposição Direta de Memória
+                      <span class="tl-badge">Descartado</span>
+                    </div>
+                    <h3 data-i18n="hist.s1a_h">O Gargalo da Sobreposição Destrutiva</h3>
+                    <p data-i18n-html="hist.s1a_p">
+                      As versões <strong>V1 e V2</strong> apostavam em <strong>superposição direta de memória</strong>
+                      dentro de matrizes densas compartilhadas: novos tokens eram somados continuamente no mesmo
+                      acumulador. Conforme o contexto crescia, as representações colidiam entre si
+                      (<strong>sobreposição destrutiva</strong>), apagando nuances e degradando a recuperação.
+                    </p>
+                  </div>
+                  <div class="tl-item">
+                    <div class="tl-date" data-i18n-html="hist.s1b_d">
+                      Após V2 — V3 // Cascata M4 -&gt; M1 &amp; Decaimento Geométrico
+                      <span class="tl-badge ok">Virada de Chave</span>
+                    </div>
+                    <h3 data-i18n="hist.s1b_h">Cascata M4 -&gt; M1 e Esquecimento Proposital para Evitar Ruído</h3>
+                    <p data-i18n-html="hist.s1b_p">
+                      Após a <strong>V2</strong>, nasceu a <strong>cascata de memória M4 -&gt; M1</strong> (testada
+                      no laboratório <em>Nano V3</em> em CPU com 1 MB de orçamento). Para impedir que o ruído
+                      acumulado inutilizasse a memória como antes, adotou-se a <strong>perda de memória por
+                      decaimento geométrico proposital</strong>, descartando gradualmente registros antigos para
+                      preservar nitidez.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Slide 2: V4 - V10 Evolução -->
+                <div class="story-slide">
+                  <div class="tl-item">
+                    <div class="tl-date" data-i18n="hist.s2a_d">Tesseract V4 — V5 // Paginação, Idioma Único &amp; Limite de 64 KB SRAM</div>
+                    <h3 data-i18n="hist.s2a_h">Hierarquia Protegida e Kernels Triton em Hardware Comum</h3>
+                    <p data-i18n-html="hist.s2a_p">
+                      A <strong>V4</strong> trocou a superposição bruta por hierarquia protegida com paginação
+                      física (<em>eviction</em>). A <strong>V5</strong> resolveu o "paradoxo do dicionário" entre
+                      camadas de memória e superou o limite físico de <strong>64 KB de SRAM</strong> em GPUs Turing
+                      (T4), reescrevendo blocos Triton para operar dentro de 32 KB.
+                    </p>
+                  </div>
+                  <div class="tl-item">
+                    <div class="tl-date" data-i18n="hist.s2b_d">Tesseract V6 — V8 // Colapso Dimensional &amp; Estresse em 6,29M Tokens</div>
+                    <h3 data-i18n="hist.s2b_h">Repulsão Ortogonal e Perplexidade Estável em Contexto Massivo</h3>
+                    <p data-i18n-html="hist.s2b_p">
+                      Entre <strong>V6 e V8</strong>, venceu-se o <strong>Colapso Dimensional</strong>
+                      (<em>Mode Collapse</em>) com repulsão ortogonal e validou-se em laboratório o estresse em
+                      <strong>6.291.456 tokens</strong> (192 blocos de 32K), mantendo perplexidade estável entre
+                      <code>2.59</code> e <code>2.69</code> sem explosão de ruído, além de provas de cancelamento
+                      seletivo de estado (<em>unlearning</em>).
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Slide 3: V9 - V10 + Android Mobile FP16 -->
+                <div class="story-slide">
+                  <div class="tl-item">
+                    <div class="tl-date" data-i18n="hist.s3a_d">Tesseract V9 — V10 // M4 Tensorial, Triton &amp; Auditoria BF16</div>
+                    <h3 data-i18n="hist.s3a_h">M4 Tensorial para Memória no Início da Sessão &amp; Estabilidade A100</h3>
+                    <p data-i18n-html="hist.s3a_p">
+                      Na <strong>V9</strong>, a arquitetura ganhou kernels Triton dedicados e, <strong>antes da
+                      V10</strong>, veio a decisão de <strong>tornar a M4 Tensorial</strong> — não pelo decaimento,
+                      mas para resolver o problema de o modelo <strong>não ter memória no início da sessão</strong>.
+                      Na <strong>V10</strong>, a bateria Fase C na A100 (<code>bfloat16</code>) eliminou vazamentos
+                      de causalidade e validou generalização com AdamW.
+                    </p>
+                  </div>
+                  <div class="tl-item">
+                    <div class="tl-date" data-i18n-html="hist.s3b_d">
+                      Dispositivos Móveis // App Android Nativo (C++ NDK + ARM FP16)
+                      <span class="tl-badge ok">Validado Offline</span>
+                    </div>
+                    <h3 data-i18n="hist.s3b_h">426,86 MB Rodando em Modo Avião no Smartphone</h3>
+                    <p data-i18n-html="hist.s3b_p">
+                      O modelo V10 (<em>Adam</em>) foi quantizado de <code>853,68 MB</code> (FP32) para
+                      <strong>426,86 MB (FP16)</strong> em 3,53s (-50%) e embarcado em um app Android nativo
+                      (Kotlin/Jetpack Compose + ponte JNI para motor C++ NDK com instruções vetoriais
+                      <code>ARMv8.2-A FP16</code>), executando offline com telemetria de <code>tok/s</code> e RAM
+                      direto no celular.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Slide 3: V11 - V12 Atual -->
+                <div class="story-slide">
+                  <div class="tl-item">
+                    <div class="tl-date" data-i18n-html="hist.s4a_d">
+                      Tesseract V11 // Arquitetura Validada em A100 e CPU
+                      <span class="tl-badge ok">Validado</span>
+                    </div>
+                    <h3 data-i18n="hist.s4a_h">Motor Nativo em C++ e Máxima Eficiência de Capital</h3>
+                    <p data-i18n-html="hist.s4a_p">
+                      A <strong>V11</strong> (278.4M parâmetros / 96 camadas lógicas) foi validada em A100 com
+                      custo mínimo (<strong>10.000 passos por R$ 250</strong>), acompanhada pelo motor próprio em
+                      C++ operando em CPU com <strong>426–862 MB de RAM</strong> e paridade numérica de
+                      <code>1.21e-07</code> contra o PyTorch.
+                    </p>
+                  </div>
+                  <div class="tl-item">
+                    <div class="tl-date" data-i18n="hist.s4b_d">Tesseract V12 // Próxima Geração &amp; Escala B2B</div>
+                    <h3 data-i18n="hist.s4b_h">Expansão de Largura de Pensamento com Custo Reduzido</h3>
+                    <p data-i18n-html="hist.s4b_p">
+                      Com todas as lições de +1,5 anos consolidadas, a <strong>V12</strong> busca
+                      <strong>entregar a mesma qualidade da V11 com um custo menor</strong> — unindo a
+                      <strong>expansão de largura de pensamento com custo reduzido</strong>, fusão de kernels
+                      Triton para máxima velocidade em GPU e entrega em nuvem dedicada e <em>appliances</em> locais B2B.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Slide 5: Ecossistema C++ & Segurança Black-Box -->
+                <div class="story-slide">
+                  <div class="tl-item">
+                    <div class="tl-date" data-i18n="hist.s5a_d">Ecossistema // Servidor Nativo em C++ &amp; Ferramentas</div>
+                    <h3 data-i18n="hist.s5a_h">Camada de Produto Pronta: API /v1, Streaming SSE e Protótipos de IDE</h3>
+                    <p data-i18n-html="hist.s5a_p">
+                      Além do motor neural, foi desenvolvido um servidor próprio em C++ com API REST e
+                      <em>streaming</em> SSE compatível com o padrão da indústria (<code>/v1</code>), somado a
+                      protótipos de ingestão de repositórios e IDE — permitindo que aplicações externas consumam
+                      o Tesseract como serviço plug-and-play.
+                    </p>
+                  </div>
+                  <div class="tl-item">
+                    <div class="tl-date" data-i18n-html="hist.s5b_d">
+                      Governança &amp; Segurança // Arquitetura Fechada (Black-Box)
+                      <span class="tl-badge ok">Segurança Ativa</span>
+                    </div>
+                    <h3 data-i18n="hist.s5b_h">Por que a Arquitetura Nunca Será Aberta ao Público</h3>
+                    <p data-i18n-html="hist.s5b_p">
+                      O isolamento total do núcleo matemático não protege apenas a propriedade intelectual: é uma
+                      decisão de <strong>segurança e responsabilidade</strong>. Não é possível prever os riscos
+                      caso uma arquitetura capaz de treinar modelos densos a custo mínimo fosse tornada pública,
+                      permitindo que terceiros treinassem modelos próprios sem controle. Por isso, pesos e
+                      fórmulas operam exclusivamente em modo <em>Black-Box</em> (binários fechados e formato
+                      criptografado <code>.tenc</code>).
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="solucao" class="section-tall">
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:18px;">
+          <div class="sec-tag" data-i18n="sol.tag">02 // O Gargalo &amp; A Solução</div>
+          <h2 data-i18n="sol.h2">Por que a IA atual trava no B2B local — e como o Tesseract resolve</h2>
+          <p data-i18n="sol.p">
+            Cada limitação estrutural dos modelos tradicionais é respondida diretamente por uma arquitetura
+            proprietária desenhada para densidade, privacidade e custo previsível.
+          </p>
+        </div>
+
+        <div class="sol-grid">
+          <div class="sol-col-title prob" data-i18n="sol.col_prob">Gargalos da Indústria (Modelos Convencionais)</div>
+          <div class="sol-col-title sol" data-i18n="sol.col_sol">O que o Tesseract Resolve</div>
+
+          <div class="card prob-card">
+            <div class="kicker" data-i18n="sol.p1_k">Problema 01 // Custo</div>
+            <h3 data-i18n="sol.p1_h">Faturas Crescentes em APIs e GPUs</h3>
+            <p data-i18n="sol.p1_p">
+              Operações com alto volume de documentos, prontuários ou ERP geram cobrança contínua por token em
+              dólar e dependência de clusters caros em nuvem externa.
+            </p>
+          </div>
+          <div class="card sol-card">
+            <div class="kicker" data-i18n="sol.s1_k">Solução 01 // Eficiência</div>
+            <h3 data-i18n="sol.s1_h">Alta Densidade e Baixo Custo Operacional</h3>
+            <p data-i18n="sol.s1_p">
+              Concentra capacidade em modelos compactos (278.4M / 96 camadas lógicas na V11), rodando em CPU
+              (~426–862 MB RAM em C++) ou nuvem própria a ~R$ 2,20/1M tokens.
+            </p>
+          </div>
+
+          <div class="card prob-card">
+            <div class="kicker" data-i18n="sol.p2_k">Problema 02 // Privacidade</div>
+            <h3 data-i18n="sol.p2_h">Risco de Compliance e LGPD</h3>
+            <p data-i18n="sol.p2_p">
+              Hospitais, bancos, escritórios jurídicos e indústrias não podem enviar dados sensíveis de clientes
+              ou pacientes para servidores públicos de terceiros.
+            </p>
+          </div>
+          <div class="card sol-card">
+            <div class="kicker" data-i18n="sol.s2_k">Solução 02 // Controle</div>
+            <h3 data-i18n="sol.s2_h">Operação Local e Blindagem Industrial de IP</h3>
+            <p data-i18n="sol.s2_p">
+              Execução on-premise ou em appliance físico plug-and-play sem internet externa; entrega exclusiva
+              em binários C++ compilados e enclaves sem expor pesos ou fórmulas.
+            </p>
+          </div>
+
+          <div class="card prob-card">
+            <div class="kicker" data-i18n="sol.p3_k">Problema 03 // Memória</div>
+            <h3 data-i18n="sol.p3_h">Explosão do KV Cache em Contexto Longo</h3>
+            <p data-i18n="sol.p3_p">
+              Em Transformers padrão, a memória cresce linear ou quadraticamente com o tamanho do contexto,
+              inviabilizando a execução leve em hardware comum.
+            </p>
+          </div>
+          <div class="card sol-card">
+            <div class="kicker" data-i18n="sol.s3_k">Solução 03 // Escala</div>
+            <h3 data-i18n="sol.s3_h">Memória Associativa em Espaço Constante O(1)</h3>
+            <p data-i18n="sol.s3_p">
+              Mantém o estado recorrente ativo em tamanho fixo na memória durante janelas longas, garantindo
+              consumo previsível de RAM e VRAM em produção.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparativo" class="section-tall">
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:14px;">
+          <div class="sec-tag" data-i18n="cmp.tag">03 // Comparativo Direto</div>
+          <h2 data-i18n="cmp.h2">Tesseract vs Transformer Padrão — Treino e Execução</h2>
+          <p data-i18n="cmp.p">
+            Comparação direta contra a arquitetura Transformer padrão em teste controlado de treino (mesmo corpus e
+            100 passos) somada às métricas medidas em A100 e CPU C++.
+          </p>
+        </div>
+
+        <div class="cmp-card" style="margin-bottom:14px;">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th data-i18n="cmp.t1_c1">Critério</th>
+                <th data-i18n-html="cmp.t1_c2">Transformer Padrão<br/><span style="font-size:10px;opacity:0.75;">(Llama / Qwen / GPT-class)</span></th>
+                <th class="tess-col" data-i18n-html="cmp.t1_c3">Tesseract<br/><span style="font-size:10px;color:var(--ok);">V11 / V12</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n-html="cmp.t1_r1c1"><strong>Memória em Contexto Longo</strong></td>
+                <td data-i18n="cmp.t1_r1c2">Cresce linear/quadraticamente (explosão de KV Cache)</td>
+                <td class="tess-col" data-i18n-html="cmp.t1_r1c3"><strong>Constante O(1)</strong> no estado ativo com memória associativa proprietária</td>
+              </tr>
+              <tr>
+                <td data-i18n-html="cmp.t1_r2c1"><strong>Densidade &amp; Profundidade</strong></td>
+                <td data-i18n="cmp.t1_r2c2">1:1 (exige empilhar dezenas de camadas físicas pesadas)</td>
+                <td class="tess-col" data-i18n-html="cmp.t1_r2c3"><strong>96 camadas lógicas</strong> entregues em 278.4M parâmetros (V11)</td>
+              </tr>
+              <tr>
+                <td data-i18n-html="cmp.t1_r3c1"><strong>Precisão &amp; Estabilidade</strong></td>
+                <td data-i18n="cmp.t1_r3c2">Depende de INT4/INT8 em edge; maior variância inicial</td>
+                <td class="tess-col" data-i18n-html="cmp.t1_r3c3"><strong>FP32 nativo (0 NaNs / 0 Infs)</strong> sem quantização destrutiva</td>
+              </tr>
+              <tr>
+                <td data-i18n-html="cmp.t1_r4c1"><strong>Implantação Local (B2B)</strong></td>
+                <td data-i18n="cmp.t1_r4c2">Exige GPUs com dezenas de GB de VRAM ou APIs externas</td>
+                <td class="tess-col" data-i18n-html="cmp.t1_r4c3"><strong>Motor C++ (~426–862 MB RAM) + Appliance físico</strong> plug-and-play</td>
+              </tr>
+              <tr>
+                <td data-i18n-html="cmp.t1_r5c1"><strong>Custo por 1M Tokens</strong></td>
+                <td data-i18n="cmp.t1_r5c2">~R$ 17,40+ / 1M em APIs comerciais (dólar)</td>
+                <td class="tess-col" data-i18n-html="cmp.t1_r5c3"><strong>~R$ 2,20 / 1M</strong> em nuvem própria ou R$ 0/token no local</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cmp-card">
+          <h3 style="font-size:15px; color:#e0f2fe; margin-bottom:8px;" data-i18n="cmp.t2_h">Placar Medido: Treino Controlado (100 Passos) &amp; Escala Real</h3>
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th data-i18n="cmp.t2_c1">Métrica Medida</th>
+                <th data-i18n-html="cmp.t2_c2">Transformer Padrão<br/><span style="font-size:10px;opacity:0.75;">(4L, d=128, 0.886M)</span></th>
+                <th class="tess-col" data-i18n-html="cmp.t2_c3">Tesseract<br/><span style="font-size:10px;color:var(--ok);">Dados Reais Auditados</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n-html="cmp.t2_r1c1"><strong>Estabilidade no Passo 1</strong></td>
+                <td data-i18n="cmp.t2_r1c2">val_loss = 58.1127</td>
+                <td class="tess-col" data-i18n-html="cmp.t2_r1c3"><strong>val_loss = 5.4364</strong> (PPL 229.62 — partida calibrada sem explosão)</td>
+              </tr>
+              <tr>
+                <td data-i18n-html="cmp.t2_r2c1"><strong>Validação S=96 (100 passos)</strong></td>
+                <td data-i18n="cmp.t2_r2c2">val_loss = 2.7702 (PPL 15.96)</td>
+                <td class="tess-col" data-i18n-html="cmp.t2_r2c3"><strong>val_loss = 2.5381 (PPL 12.65)</strong> — 20,7% menor perplexidade (V12 PoC)</td>
+              </tr>
+              <tr>
+                <td data-i18n-html="cmp.t2_r3c1"><strong>Contexto Dobrado S=192</strong></td>
+                <td data-i18n="cmp.t2_r3c2">val_loss = 2.7478 (PPL 15.61)</td>
+                <td class="tess-col" data-i18n-html="cmp.t2_r3c3"><strong>val_loss = 2.4947 (PPL 12.12)</strong> — 22,4% menor perplexidade (V12 PoC)</td>
+              </tr>
+              <tr>
+                <td data-i18n-html="cmp.t2_r4c1"><strong>Treino em A100 (V11 10K passos)</strong></td>
+                <td data-i18n="cmp.t2_r4c2">Clusters caros para igual profundidade lógica</td>
+                <td class="tess-col" data-i18n-html="cmp.t2_r4c3"><strong>4.500 tok/s</strong> (batch 12, accum 3) com custo total de <strong>R$ 250</strong> e 0 NaNs</td>
+              </tr>
+              <tr>
+                <td data-i18n-html="cmp.t2_r5c1"><strong>Inferência em CPU (C++ vs PyTorch)</strong></td>
+                <td data-i18n="cmp.t2_r5c2">~0,67 tok/s e ~1.450 MB RAM (PyTorch CPU)</td>
+                <td class="tess-col" data-i18n-html="cmp.t2_r5c3"><strong>12,67 tok/s</strong> (até 16,5) em <strong>426 MB RAM</strong> no Motor C++ (<strong>18,9x mais rápido</strong>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidencias">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag" data-i18n="ev.tag">04 // Evidências &amp; Evolução</div>
+          <h2 data-i18n="ev.h2">Checkpoints Reais Treinados e Auditados</h2>
+          <p data-i18n="ev.p">
+            Não é um whitepaper teórico: possuímos checkpoints treinados, motor nativo em C++ e auditoria
+            neural 3D/4D operando localmente.
+          </p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="selectGen('v11')" data-i18n="ev.tab1">Tesseract V11 (278.4M // Em Uso)</button>
+          <button class="tab-btn" onclick="selectGen('v12')" data-i18n="ev.tab2">Tesseract V12 (P&amp;D // Prova de Conceito)</button>
+          <button class="tab-btn" onclick="selectGen('v10')" data-i18n="ev.tab3">Motor Nativo C++ (Edge / CPU)</button>
+        </div>
+
+        <div class="bench-viewport">
+          <div id="benchTrack" class="bench-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag" data-i18n="demo.tag">05 // Execução Real em CPU</div>
+          <h2 data-i18n="demo.h2">Demonstração Python — Tesseract V11 (Protótipo 10K + 600 SFT)</h2>
+          <p data-i18n-html="demo.p">
+            Funções Python reais geradas pelo protótipo na CPU e validadas por testes unitários. Em
+            <strong>PyTorch FP32</strong> a média medida é de <strong>~0,6 tok/s</strong>, enquanto no
+            <strong>Motor Nativo C++</strong> atinge média de <strong>7 tok/s</strong> (reprodução abaixo na velocidade C++).
+          </p>
+        </div>
+
+        <div class="demo-layout">
+          <div class="demo-sidebar">
+            <div id="demoHw" class="demo-hw">
+              <div>CPU<span>--</span></div>
+              <div>RAM<b id="hwRam">--</b></div>
+              <div>Media<b id="hwTps">--</b></div>
+              <div>TTFT<b id="hwTtft">--</b></div>
+            </div>
+            <div id="demoList" class="demo-list"></div>
+          </div>
+
+          <div class="demo-terminal">
+            <div class="demo-term-head">
+              <span id="demoTitle" style="color:#bae6fd;" data-i18n="demo.select_prompt">Selecione um exemplo Python</span>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-outline" style="padding:5px 10px; font-size:11px;" onclick="replayDemo(false)" data-i18n="demo.btn_replay">Replay C++ (7 tok/s)</button>
+                <button class="btn btn-primary" style="padding:5px 10px; font-size:11px;" onclick="replayDemo(true)" data-i18n="demo.btn_full">Completo</button>
+              </div>
+            </div>
+            <div id="demoCode" class="demo-term-body"></div>
+            <div id="demoFoot" class="demo-term-foot">
+              <span id="demoStatsLeft">Tokens: 0 / 0</span>
+              <span id="demoStatsRight">Velocidade: -- tok/s | TTFT: -- ms</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="b2b" class="section-tall">
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:14px;">
+          <div class="sec-tag" data-i18n="b2b.tag">06 // Aplicações B2B &amp; Simulador de ROI</div>
+          <h2 data-i18n="b2b.h2">Cenários Corporativos e Economia em Operação Local</h2>
+          <p data-i18n="b2b.p">
+            Projetado para setores regulados que precisam de IA rápida, previsível e 100% dentro da própria
+            infraestrutura — eliminando faturas recorrentes por token.
+          </p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="card">
+            <h3 data-i18n="b2b.c1_h">Saúde &amp; Clínicas</h3>
+            <p data-i18n="b2b.c1_p">Apoio à triagem e estruturação de prontuários localmente, com isolamento físico de rede e conformidade LGPD/HIPAA.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="b2b.c2_h">Jurídico &amp; Contábil</h3>
+            <p data-i18n="b2b.c2_p">Consulta sobre contratos, normas e processos internos com busca local abaixo de 2 ms e sigilo integral.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="b2b.c3_h">ERP, Bancos &amp; Indústria</h3>
+            <p data-i18n="b2b.c3_p">Orquestração de rotinas e extração estruturada sem conexão externa, entregue em binários fechados.</p>
+          </div>
+        </div>
+
+        <div class="roi-box">
+          <div>
+            <div class="slider-group">
+              <label>
+                <span data-i18n="b2b.sl1">Requisições por dia (empresa / unidade)</span>
+                <span id="lblReq">5.000 / dia</span>
+              </label>
+              <input id="rngReq" type="range" min="500" max="50000" step="500" value="5000" oninput="calcROI()" />
+            </div>
+            <div class="slider-group">
+              <label>
+                <span data-i18n="b2b.sl2">Média de tokens por interação (contexto + resposta)</span>
+                <span id="lblTok">3.000 tokens</span>
+              </label>
+              <input id="rngTok" type="range" min="500" max="12000" step="500" value="3000" oninput="calcROI()" />
+            </div>
+            <p style="font-size:12px; color:var(--muted);" data-i18n="b2b.note">
+              Base realista: API comercial (~US$ 3,00 / 1M tokens = R$ 17,40/1M) vs Servidor Nuvem Tesseract
+              (piso R$ 250/mês + ~R$ 2,20/1M em escala GPU) vs Hardware Local (~R$ 300/mês energia).
+            </p>
+          </div>
+
+          <div class="roi-result">
+            <div class="sec-tag" style="margin-bottom:4px;" data-i18n="b2b.res_tag">Economia Anual Estimada</div>
+            <div id="roiSavings" class="roi-highlight">R$ 0 / ano</div>
+            <div id="roiDetails" class="roi-rows"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios" class="section-tall">
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:16px;">
+          <div class="sec-tag" data-i18n="ben.tag">07 // Benefícios ao Investidor</div>
+          <h2 data-i18n="ben.h2">Benefícios de Acesso, Créditos em Uso e Participação</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="border-top:2px solid var(--accent);">
+            <h3 data-i18n="ben.c1_h">1. Acesso Antecipado aos Modelos</h3>
+            <p data-i18n="ben.c1_p">
+              Acesso prioritário às novas gerações da linha Tesseract (V11, V12 e evoluções) antes do lançamento
+              comercial ao mercado, permitindo validar fluxos reais com vantagem competitiva.
+            </p>
+            <ul>
+              <li data-i18n="ben.c1_l1">Acesso antecipado via ambiente dedicado para testes em código, documentos e automação.</li>
+              <li data-i18n="ben.c1_l2">Canal direto com a engenharia para priorizar ajustes de domínio e casos de uso.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top:2px solid var(--ok);">
+            <h3 data-i18n="ben.c2_h">2. Hardware Local (Edge) ou 150% em Créditos</h3>
+            <p data-i18n="ben.c2_p">
+              Opções de acesso conforme o formato de entrega disponibilizado em cada etapa:
+            </p>
+            <ul>
+              <li data-i18n-html="ben.c2_l1"><strong>Acesso Local (Edge):</strong> quando liberado para operação on-premise, prioridade de implantação em ambiente dedicado (hardware custeado pelo cliente/parceiro), sem custo por token.</li>
+              <li data-i18n-html="ben.c2_l2"><strong>Modalidade em Nuvem:</strong> enquanto o modelo estiver disponível apenas em nuvem, o investidor recebe <strong>créditos de uso equivalentes a 150% do valor investido</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top:2px solid var(--accent-2);">
+            <h3 data-i18n="ben.c3_h">3. Participação &amp; Preferência B2B</h3>
+            <p data-i18n="ben.c3_p">
+              Condições diferenciadas de entrada em uma tecnologia proprietária com baixíssimo capex de treino.
+            </p>
+            <ul>
+              <li data-i18n="ben.c3_l1">Participação societária negociada diretamente, com condições diferenciadas para entrada antecipada.</li>
+              <li data-i18n="ben.c3_l2">Preferência comercial para implantar ou distribuir em empresas do portfólio do investidor.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top:2px solid var(--warn);">
+            <h3 data-i18n="ben.c4_h">4. Governança Técnica &amp; Blindagem de IP</h3>
+            <p data-i18n="ben.c4_p">
+              Visibilidade total de progresso sem expor o ativo intelectual da empresa investida.
+            </p>
+            <ul>
+              <li data-i18n="ben.c4_l1">Relatórios periódicos por marco (perda, perplexidade, latência e consumo em CPU/GPU).</li>
+              <li data-i18n="ben.c4_l2">Entrega protegida por binários compilados e enclaves confidenciais, preservando o valor do ativo.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="legal-note" data-i18n="ben.legal">
+          Aviso informativo: os benefícios acima representam intenções comerciais sujeitas à validação técnica da pesquisa (P&amp;D) e só passam a valer mediante assinatura de contrato específico entre as partes.
+        </p>
+      </div>
+    </section>
+
+    <section id="investimento" class="section-tall">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag" data-i18n="inv.tag">08 // Captação, Orçamento &amp; Pesquisa Aplicada</div>
+          <h2 data-i18n="inv.h2">Eficiência de Capital: do Protótipo de R$ 250 ao Primeiro LLM Real</h2>
+          <p data-i18n-html="inv.p">
+            Validamos os 10.000 passos iniciais da V11 na A100 (batch 12, acumulação 3, a 4.500 tok/s) gastando
+            apenas <strong>R$ 250</strong>. Os recursos captados serão usados para <strong>aprimorar a pesquisa,
+            validar hipóteses e treinar o primeiro LLM real no Tesseract</strong> — por ser uma arquitetura inédita,
+            <strong>não há garantia de 100% de sucesso</strong> nem entrega assegurada fora das metas experimentais.
+          </p>
+        </div>
+
+        <div class="hero-kpis" style="margin-bottom:20px;">
+          <div class="mini-kpi">
+            <div class="num" data-i18n="inv.k1_v">R$ 250</div>
+            <div class="lbl" data-i18n="inv.k1_l">Custo real dos 10.000 passos iniciais (V11 em A100)</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="num">4.500 tok/s</div>
+            <div class="lbl" data-i18n="inv.k2_l">Vazão medida em treino na GPU (batch 12 / accum 3)</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="num" data-i18n="inv.k3_v">R$ 83.000 – 182.000</div>
+            <div class="lbl" data-i18n="inv.k3_l">Orçamento alvo total (~R$ 48.000 – 107.000 com créditos GPU)</div>
+          </div>
+        </div>
+
+        <div class="contact-grid" style="margin-bottom:20px;">
+          <div class="card">
+            <h3 data-i18n="inv.tbl_h">Detalhamento de Orçamento &amp; Uso dos Recursos (6 meses)</h3>
+            <table class="budget-table">
+              <thead>
+                <tr>
+                  <th data-i18n="inv.th1">Frente</th>
+                  <th data-i18n="inv.th2">O que inclui</th>
+                  <th data-i18n="inv.th3">Estimativa</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n-html="inv.r1c1"><strong>P&amp;D (Conclusão V12)</strong></td>
+                  <td data-i18n="inv.r1c2">Pesquisa aplicada, otimização de kernels GPU, ablações e fechamento arquitetural da V12</td>
+                  <td class="cost" style="white-space:nowrap;" data-i18n="inv.r1c3">R$ 4.000 – 7.000</td>
+                </tr>
+                <tr>
+                  <td data-i18n-html="inv.r2c1"><strong>Cluster GPU (V12)</strong></td>
+                  <td data-i18n="inv.r2c2">Pré-treino em escala (bilhões de tokens), ajuste fino (SFT) e bateria de benchmarks em A100/H100</td>
+                  <td class="cost" style="white-space:nowrap;" data-i18n="inv.r2c3">R$ 35.000 – 75.000</td>
+                </tr>
+                <tr>
+                  <td data-i18n-html="inv.r3c1"><strong>Dados &amp; Avaliação</strong></td>
+                  <td data-i18n="inv.r3c2">Curadoria de código/PT-BR, armazenamento NVMe/S3 e suítes automáticas de teste e perplexidade</td>
+                  <td class="cost" style="white-space:nowrap;" data-i18n="inv.r3c3">R$ 3.000 – 8.000</td>
+                </tr>
+                <tr>
+                  <td data-i18n-html="inv.r4c1"><strong>Appliances Físicos</strong></td>
+                  <td data-i18n="inv.r4c2">Montagem de servidores dedicados plug-and-play (hardware pronto + modelo instalado) para venda direta a hospitais, bancos e ERPs</td>
+                  <td class="cost" style="white-space:nowrap;" data-i18n="inv.r4c3">R$ 6.000 – 12.000</td>
+                </tr>
+                <tr>
+                  <td data-i18n-html="inv.r5c1"><strong>Engenharia &amp; B2B</strong></td>
+                  <td data-i18n-html="inv.r5c2">Dedicação focada por 6 meses para consolidar o motor nativo C++, RAG local (&lt; 2 ms) e integração</td>
+                  <td class="cost" style="white-space:nowrap;" data-i18n="inv.r5c3">R$ 35.000 – 80.000</td>
+                </tr>
+                <tr>
+                  <td data-i18n-html="inv.r6c1"><strong>Total Consolidado</strong></td>
+                  <td data-i18n="inv.r6c2">Com créditos GPU (NVIDIA, Google, Microsoft), o aporte direto em caixa cai para ~R$ 48.000 – 107.000</td>
+                  <td class="cost" style="white-space:nowrap;" data-i18n="inv.r6c3">R$ 83.000 – 182.000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3 data-i18n="inv.form_h">Entrar em Contato &amp; Agendar Reunião</h3>
+            <p style="margin-bottom:12px;" data-i18n="inv.form_p">
+              Agende uma conversa para conhecer os relatórios da V11/V12, os riscos técnicos da pesquisa e o plano
+              de uso dos recursos em detalhes.
+            </p>
+            <form class="invest-form" onsubmit="submitDemoForm(event)">
+              <input id="fName" type="text" placeholder="Seu nome / Fundo / Empresa" data-i18n-placeholder="inv.f_name_ph" required />
+              <input id="fEmail" type="email" placeholder="E-mail corporativo" data-i18n-placeholder="inv.f_email_ph" required />
+              <div class="custom-select" id="investCustomSelect">
+                <input type="hidden" id="fType" value="Investimento Anjo / Pre-Seed / VC" />
+                <button type="button" class="cs-trigger" id="csTrigger" onclick="toggleCustomSelect(false, event)" aria-expanded="false">
+                  <span id="csLabel" data-i18n="inv.opt1">Investimento Anjo / Pre-Seed / VC</span>
+                  <span class="cs-arrow">&#9662;</span>
+                </button>
+                <div class="cs-menu" id="csMenu" role="listbox" hidden>
+                  <div class="cs-option selected" data-i18n-value="inv.opt1" data-value="Investimento Anjo / Pre-Seed / VC" onclick="selectCustomOption(this)">
+                    <span class="cs-opt-text" data-i18n="inv.opt1">Investimento Anjo / Pre-Seed / VC</span>
+                    <span class="cs-info" tabindex="0" onclick="event.stopPropagation()">i
+                      <span class="cs-tooltip" data-i18n-html="inv.opt1_tip">
+                        <strong>Investimento Anjo / Pre-Seed / VC</strong>
+                        Aporte financeiro direto para financiar P&amp;D, engenharia e o treino do primeiro LLM real no Tesseract.
+                      </span>
+                    </span>
+                  </div>
+                  <div class="cs-option" data-i18n-value="inv.opt2" data-value="Programa Cloud / Créditos GPU / Fomento" onclick="selectCustomOption(this)">
+                    <span class="cs-opt-text" data-i18n="inv.opt2">Programa Cloud / Créditos GPU / Fomento</span>
+                    <span class="cs-info" tabindex="0" onclick="event.stopPropagation()">i
+                      <span class="cs-tooltip" data-i18n-html="inv.opt2_tip">
+                        <strong>Programa Cloud / Créditos GPU / Fomento</strong>
+                        Apoio via créditos de GPU (A100/H100), programas de aceleração ou editais de P&amp;D sem diluição societária imediata.
+                      </span>
+                    </span>
+                  </div>
+                  <div class="cs-option" data-i18n-value="inv.opt3" data-value="Piloto Corporativo On-Premise" onclick="selectCustomOption(this)">
+                    <span class="cs-opt-text" data-i18n="inv.opt3">Piloto Corporativo On-Premise</span>
+                    <span class="cs-info" tabindex="0" onclick="event.stopPropagation()">i
+                      <span class="cs-tooltip" data-i18n-html="inv.opt3_tip">
+                        <strong>Piloto Corporativo On-Premise</strong>
+                        Empresas interessadas em co-financiar ou testar uma implantação dedicada em ambiente próprio ou <em>appliance</em> físico após a validação.
+                      </span>
+                    </span>
+                  </div>
+                  <div class="cs-option" data-i18n-value="inv.opt4" data-value="Co-Desenvolvimento / Parceria Estratégica" onclick="selectCustomOption(this)">
+                    <span class="cs-opt-text" data-i18n="inv.opt4">Co-Desenvolvimento / Parceria Estratégica</span>
+                    <span class="cs-info" tabindex="0" onclick="event.stopPropagation()">i
+                      <span class="cs-tooltip" data-i18n-html="inv.opt4_tip">
+                        <strong>Co-Desenvolvimento / Parceria Estratégica</strong>
+                        Empresas ou grupos que financiam parte da pesquisa e do treino para adaptar e validar o primeiro modelo em um setor específico (saúde, jurídico, financeiro ou indústria).
+                      </span>
+                    </span>
+                  </div>
+                  <div class="cs-option" data-i18n-value="inv.opt5" data-value="Parceria Científica / Acadêmica (ICTs)" onclick="selectCustomOption(this)">
+                    <span class="cs-opt-text" data-i18n="inv.opt5">Parceria Científica / Acadêmica (ICTs)</span>
+                    <span class="cs-info" tabindex="0" onclick="event.stopPropagation()">i
+                      <span class="cs-tooltip" data-i18n-html="inv.opt5_tip">
+                        <strong>Parceria Científica / Acadêmica (ICTs)</strong>
+                        Cooperação com universidades, laboratórios ou bolsas de P&amp;D para curadoria de datasets (PT-BR/código), ablações e benchmarks independentes.
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <textarea id="fMsg" rows="3" placeholder="Conte brevemente seu interesse, ticket estimado ou cenário de uso..." data-i18n-placeholder="inv.f_msg_ph"></textarea>
+              <label style="display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:var(--muted);line-height:1.4;cursor:pointer;">
+                <input id="fAck" type="checkbox" required style="margin-top:2px;width:auto;" />
+                <span data-i18n="inv.f_ack">Estou ciente de que o aporte financia P&amp;D para validar e treinar o primeiro LLM real no Tesseract, sem garantia prévia de resultado.</span>
+              </label>
+              <button type="submit" class="btn btn-primary" data-i18n="inv.f_submit">Registrar Interesse</button>
+              <div id="formStatus" class="form-status"></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="card">
+            <h3 data-i18n="inv.m1_h">1. Rodada Anjo / Pre-Seed</h3>
+            <p data-i18n="inv.m1_p">
+              Aporte direto para financiar engenharia dedicada, concluir a escala técnica da V12 e acelerar a entrada
+              nos primeiros contratos B2B.
+            </p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="inv.m2_h">2. Créditos GPU &amp; Fomento</h3>
+            <p data-i18n="inv.m2_p">
+              Submissão para NVIDIA Inception, Google for Startups, Microsoft Founders Hub e editais nacionais
+              (Centelha / FINEP / FAPs) para cobrir computação sem diluir participação.
+            </p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="inv.m3_h">3. Appliances &amp; Pilotos Pagos</h3>
+            <p data-i18n="inv.m3_p">
+              Venda e implantação de servidores físicos plug-and-play já com o modelo instalado para hospitais,
+              bancos e ERPs — mantendo 100% de sigilo sobre código e pesos.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="border-top:2px solid var(--accent);">
+            <h3 data-i18n="inv.rm1_h">Meses 1–2 // Validação &amp; Pré-Treino (V12)</h3>
+            <p data-i18n="inv.rm1_p">Meta experimental: ablações, fechamento da V12 e primeiro pré-treino completo em A100/H100.</p>
+          </div>
+          <div class="card" style="border-top:2px solid var(--accent-2);">
+            <h3 data-i18n="inv.rm2_h">Meses 3–4 // Ajuste Fino &amp; Motor C++</h3>
+            <p data-i18n="inv.rm2_p">Se validado o pré-treino: ajuste fino (SFT) e empacotamento fechado do motor C++.</p>
+          </div>
+          <div class="card" style="border-top:2px solid var(--ok);">
+            <h3 data-i18n="inv.rm3_h">Meses 5–6 // Pilotos B2B Controlados</h3>
+            <p data-i18n="inv.rm3_p">Testes assistidos em 1 a 2 parceiros para aferir estabilidade, custo e utilidade real.</p>
+          </div>
+          <div class="card" style="border-top:2px solid var(--warn);">
+            <h3 data-i18n="inv.rm4_h">Meses 7–12 // Escala Condicionada aos Dados</h3>
+            <p data-i18n="inv.rm4_p">Evolução comercial para licenças B2B e appliances locais conforme os resultados obtidos.</p>
+          </div>
+        </div>
+        <p class="legal-note" data-i18n="inv.legal">
+          Aviso legal: este site tem caráter exclusivamente informativo e de apresentação de P&amp;D. Não constitui oferta pública de valores mobiliários, promessa de retorno financeiro nem garantia de entrega de modelo final. Estimativas de orçamento, ROI e cronograma são projeções preliminares sujeitas a alterações.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div class="h-nav-hud" aria-label="Navegacao horizontal">
+    <button class="h-arrow" onclick="stepSection(-1)" title="Anterior">&lt;</button>
+    <div id="hDots" class="h-dots"></div>
+    <span id="hLabel" class="h-label">01 // INÍCIO</span>
+    <button class="h-arrow" onclick="stepSection(1)" title="Proximo">&gt;</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

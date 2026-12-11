@@ -1,0 +1,296 @@
+{
+  "meta": {
+    "model": "Tesseract V11 (SFT 600)",
+    "params": 201213587,
+    "dtype": "FP32 (CPU)",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1334U",
+    "cpu_threads": 12,
+    "ram_mb": 1617.8,
+    "avg_tok_per_sec": 0.6,
+    "avg_ttft_ms": 1174.3
+  },
+  "examples": [
+    {
+      "id": "01_is_prime",
+      "title": "Verificador de Primo (is_prime)",
+      "prompt": "import math\n\ndef is_prime(n: int) -> bool:\n",
+      "num_tokens": 44,
+      "total_ms": 69229.2,
+      "ttft_ms": 1057.3,
+      "tok_per_sec": 0.66,
+      "tokens": [
+        {
+          "text": "   ",
+          "ms": 1057.3
+        },
+        {
+          "text": " if",
+          "ms": 1272.0
+        },
+        {
+          "text": " n",
+          "ms": 1024.5
+        },
+        {
+          "text": " <",
+          "ms": 1088.0
+        },
+        {
+          "text": " ",
+          "ms": 920.4
+        },
+        {
+          "text": "2",
+          "ms": 824.3
+        },
+        {
+          "text": ":\n",
+          "ms": 841.8
+        },
+        {
+          "text": "       ",
+          "ms": 1193.9
+        },
+        {
+          "text": " return",
+          "ms": 987.3
+        },
+        {
+          "text": " False",
+          "ms": 1230.7
+        },
+        {
+          "text": "\n",
+          "ms": 1111.3
+        },
+        {
+          "text": "   ",
+          "ms": 1101.0
+        },
+        {
+          "text": " for",
+          "ms": 1076.5
+        },
+        {
+          "text": " i",
+          "ms": 1004.8
+        },
+        {
+          "text": " in",
+          "ms": 1071.0
+        },
+        {
+          "text": " range",
+          "ms": 1114.8
+        },
+        {
+          "text": "(",
+          "ms": 1223.3
+        },
+        {
+          "text": "2",
+          "ms": 2678.7
+        },
+        {
+          "text": ",",
+          "ms": 2492.4
+        },
+        {
+          "text": " int",
+          "ms": 2007.5
+        },
+        {
+          "text": "(math",
+          "ms": 1792.1
+        },
+        {
+          "text": ".sqrt",
+          "ms": 1380.4
+        },
+        {
+          "text": "(n",
+          "ms": 1342.7
+        },
+        {
+          "text": "))",
+          "ms": 1351.3
+        },
+        {
+          "text": " +",
+          "ms": 1583.1
+        },
+        {
+          "text": " ",
+          "ms": 1362.1
+        },
+        {
+          "text": "1",
+          "ms": 1383.4
+        },
+        {
+          "text": "):\n",
+          "ms": 1517.7
+        },
+        {
+          "text": "       ",
+          "ms": 1366.7
+        },
+        {
+          "text": " if",
+          "ms": 1629.6
+        },
+        {
+          "text": " n",
+          "ms": 1795.6
+        },
+        {
+          "text": " %",
+          "ms": 1668.0
+        },
+        {
+          "text": " i",
+          "ms": 1473.5
+        },
+        {
+          "text": " ==",
+          "ms": 1318.7
+        },
+        {
+          "text": " ",
+          "ms": 1451.1
+        },
+        {
+          "text": "0",
+          "ms": 2322.3
+        },
+        {
+          "text": ":\n",
+          "ms": 2270.6
+        },
+        {
+          "text": "           ",
+          "ms": 1600.4
+        },
+        {
+          "text": " return",
+          "ms": 1632.2
+        },
+        {
+          "text": " False",
+          "ms": 1819.4
+        },
+        {
+          "text": "\n",
+          "ms": 1615.5
+        },
+        {
+          "text": "   ",
+          "ms": 1591.6
+        },
+        {
+          "text": " return",
+          "ms": 1517.7
+        },
+        {
+          "text": " True",
+          "ms": 1771.5
+        }
+      ]
+    },
+    {
+      "id": "02_is_palindrome",
+      "title": "Palindromo (is_palindrome)",
+      "prompt": "def is_palindrome(s: str) -> bool:\n",
+      "num_tokens": 21,
+      "total_ms": 38757.1,
+      "ttft_ms": 1291.4,
+      "tok_per_sec": 0.54,
+      "tokens": [
+        {
+          "text": "   ",
+          "ms": 1291.4
+        },
+        {
+          "text": " \"\"\"\n",
+          "ms": 2073.2
+        },
+        {
+          "text": "   ",
+          "ms": 2189.0
+        },
+        {
+          "text": " Checks",
+          "ms": 1587.5
+        },
+        {
+          "text": " if",
+          "ms": 1971.8
+        },
+        {
+          "text": " a",
+          "ms": 2153.7
+        },
+        {
+          "text": " string",
+          "ms": 1737.8
+        },
+        {
+          "text": " is",
+          "ms": 1461.3
+        },
+        {
+          "text": " a",
+          "ms": 1024.9
+        },
+        {
+          "text": " palindrome",
+          "ms": 920.8
+        },
+        {
+          "text": ".\n",
+          "ms": 1430.1
+        },
+        {
+          "text": "   ",
+          "ms": 1795.5
+        },
+        {
+          "text": " \"\"\"\n",
+          "ms": 2210.8
+        },
+        {
+          "text": "   ",
+          "ms": 1656.6
+        },
+        {
+          "text": " return",
+          "ms": 1524.5
+        },
+        {
+          "text": " s",
+          "ms": 1541.3
+        },
+        {
+          "text": " ==",
+          "ms": 1445.0
+        },
+        {
+          "text": " s",
+          "ms": 1635.7
+        },
+        {
+          "text": "[::-",
+          "ms": 1308.6
+        },
+        {
+          "text": "1",
+          "ms": 1731.5
+        },
+        {
+          "text": "]\n",
+          "ms": 1925.4
+        }
+      ]
+    }
+  ]
+}
