@@ -1447,10 +1447,16 @@ form.invest-form textarea:focus {
     display: none;
   }
   .h-scroller > section {
-    align-items: flex-start;
+    display: block;
   }
   .h-scroller > section > .container {
-    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+    margin: 0 auto;
+    padding-bottom: 24px;
+  }
+  .h-scroller > section > .container::after {
+    content: "";
+    display: block;
+    height: calc(104px + env(safe-area-inset-bottom, 0px));
   }
   .nav-links {
     display: none;
@@ -1541,7 +1547,7 @@ form.invest-form textarea:focus {
     padding: 72px 0 0;
   }
   .h-scroller > section > .container {
-    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: 24px;
   }
   .hero h1 {
     font-size: clamp(24px, 7vw, 32px);
