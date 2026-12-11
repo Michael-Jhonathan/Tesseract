@@ -1385,7 +1385,7 @@ form.invest-form textarea:focus {
   .roi-box,
   .contact-grid,
   .demo-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .story-kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1465,6 +1465,10 @@ form.invest-form textarea:focus {
     padding: 16px;
     gap: 14px;
     min-width: 0;
+  }
+  .bench-panel > div {
+    min-width: 0;
+    overflow-wrap: break-word;
   }
   .bench-panel h3 {
     font-size: 17px !important;
