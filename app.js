@@ -803,7 +803,7 @@ function calcROI() {
 
 // Demo / Investment Form
 const INVEST_CONTACT_EMAIL = 'tesseract.ai.contact@gmail.com';
-const INVEST_ENDPOINT = 'https://formsubmit.co/ajax/e03201242d3e8e321c9aad81e05dba2c';
+const INVEST_ENDPOINT = 'https://formsubmit.co/ajax/tesseract.ai.contact@gmail.com';
 let lastLeadSummary = '';
 
 function toggleCustomSelect(forceClose, ev) {
@@ -897,6 +897,7 @@ async function submitDemoForm(e) {
   }
 
   let sentRemote = false;
+  let remoteError = '';
   if (INVEST_ENDPOINT) {
     try {
       const res = await fetch(INVEST_ENDPOINT, {
@@ -904,6 +905,7 @@ async function submitDemoForm(e) {
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
           _subject: `${f.mail_subject} ${name}`,
+          _captcha: 'false',
           name,
           email,
           type,
@@ -912,11 +914,14 @@ async function submitDemoForm(e) {
           rd_disclaimer_acknowledged: 'Sim'
         })
       });
-      if (res.ok) {
-        const data = await res.json().catch(() => ({}));
-        sentRemote = data.success === 'true' || data.success === true || res.status === 200;
+      const data = await res.json().catch(() => ({}));
+      sentRemote = res.ok && (data.success === 'true' || data.success === true);
+      if (!sentRemote && data.message) {
+        remoteError = String(data.message);
       }
-    } catch (_) {}
+    } catch (err) {
+      remoteError = err && err.message ? err.message : '';
+    }
   }
 
   if (submitBtn) {
@@ -930,9 +935,10 @@ async function submitDemoForm(e) {
 
   status.innerHTML = `
     <div style="margin-top:8px;padding:10px 12px;border:1px solid rgba(52,211,153,0.35);border-radius:4px;background:rgba(52,211,153,0.08);color:var(--text);font-size:12px;">
-      <div style="color:var(--ok);font-weight:600;margin-bottom:6px;">
+      <div style="color:${sentRemote ? 'var(--ok)' : 'var(--warn)'};font-weight:600;margin-bottom:6px;">
         ${sentRemote ? `${f.sent} ${escapeHtml(name)}.` : `${f.saved} ${escapeHtml(name)}.`}
       </div>
+      ${remoteError ? `<div style="color:var(--muted);font-size:11px;margin-bottom:6px;">${escapeHtml(remoteError)}</div>` : ''}
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <a href="${mailHref}" class="btn btn-outline" style="padding:5px 10px;font-size:11px;">${f.btn_email}</a>
         <button type="button" onclick="copyLeadSummary()" class="btn btn-outline" style="padding:5px 10px;font-size:11px;">${f.btn_copy}</button>
