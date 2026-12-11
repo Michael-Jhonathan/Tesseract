@@ -1387,41 +1387,43 @@ form.invest-form textarea:focus {
 @media (max-width: 960px) {
   .mobile-swipe-hint {
     position: fixed;
-    left: 50%;
-    bottom: 56px;
-    transform: translateX(-50%);
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
     z-index: 48;
     display: inline-flex;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
+    gap: 4px;
+    padding: 9px 7px;
     border-radius: 999px;
-    background: rgba(17, 19, 23, 0.82);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(229, 169, 60, 0.45);
-    color: var(--text);
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.4px;
-    white-space: nowrap;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    background: rgba(17, 19, 23, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(229, 169, 60, 0.32);
+    color: var(--accent);
     cursor: pointer;
     transition: opacity 0.3s ease, transform 0.3s ease;
   }
   .mobile-swipe-hint.hidden {
     opacity: 0;
     pointer-events: none;
-    transform: translate(-50%, 8px);
+    transform: translate(12px, -50%);
   }
-  .mobile-swipe-hint .swipe-arr {
-    color: var(--accent);
-    font-weight: 700;
-    animation: swipeNudge 1.6s ease-in-out infinite;
+  .mobile-swipe-hint .swipe-hand {
+    animation: handSlide 1.8s ease-in-out infinite;
   }
-  @keyframes swipeNudge {
-    0%, 100% { transform: translateX(0); opacity: 0.7; }
-    50% { transform: translateX(3px); opacity: 1; }
+  .mobile-swipe-hint .swipe-chevron {
+    opacity: 0.85;
+    animation: chevronPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes handSlide {
+    0%, 100% { transform: translateX(2px); opacity: 0.75; }
+    50% { transform: translateX(-4px); opacity: 1; }
+  }
+  @keyframes chevronPulse {
+    0%, 100% { transform: translateX(0); opacity: 0.55; }
+    50% { transform: translateX(2px); opacity: 1; }
   }
   .sol-grid,
   .story-layout,
