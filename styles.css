@@ -325,6 +325,12 @@ body {
   padding: 14px;
 }
 
+#tesseractHeroCanvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 .hero-canvas-card canvas {
   width: 100%;
   height: 360px;
@@ -1405,7 +1411,13 @@ form.invest-form textarea:focus {
   .mobile-drawer {
     display: flex;
   }
-  .hero-canvas-card canvas {
+  #tesseractHeroCanvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hero-canvas-card canvas {
     width: 100%;
     height: auto;
   }

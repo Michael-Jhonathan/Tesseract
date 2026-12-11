@@ -169,6 +169,25 @@ function setLanguage(lang) {
   let bgG = null;
   let lastTs = 0;
 
+  function updatePointerPos(clientX, clientY) {
+    const rect = cv.getBoundingClientRect();
+    mouseX = (clientX - rect.left) * (cv.width / rect.width);
+    mouseY = (clientY - rect.top) * (cv.height / rect.height);
+  }
+
+  function dragMove(clientX, clientY) {
+    updatePointerPos(clientX, clientY);
+    if (!dragging) return;
+    const dx = clientX - lastX;
+    const dy = clientY - lastY;
+    velX = dx * 0.008;
+    velY = dy * 0.008;
+    angXW += velX;
+    angYW += velY;
+    lastX = clientX;
+    lastY = clientY;
+  }
+
   cv.addEventListener('mousedown', (e) => {
     dragging = true;
     lastX = e.clientX;
@@ -180,19 +199,30 @@ function setLanguage(lang) {
   cv.addEventListener('mouseleave', () => { mouseX = -999; mouseY = -999; });
   window.addEventListener('mousemove', (e) => {
     if (!dragging && typeof currentSecIdx !== 'undefined' && currentSecIdx !== 0) return;
-    const rect = cv.getBoundingClientRect();
-    mouseX = (e.clientX - rect.left) * (cv.width / rect.width);
-    mouseY = (e.clientY - rect.top) * (cv.height / rect.height);
-    if (!dragging) return;
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-    velX = dx * 0.008;
-    velY = dy * 0.008;
-    angXW += velX;
-    angYW += velY;
-    lastX = e.clientX;
-    lastY = e.clientY;
+    dragMove(e.clientX, e.clientY);
   });
+
+  cv.addEventListener('touchstart', (e) => {
+    if (!e.touches || !e.touches.length) return;
+    e.preventDefault();
+    const t = e.touches[0];
+    dragging = true;
+    lastX = t.clientX;
+    lastY = t.clientY;
+    velX = 0;
+    velY = 0;
+    updatePointerPos(t.clientX, t.clientY);
+  }, { passive: false });
+
+  cv.addEventListener('touchmove', (e) => {
+    if (!dragging || !e.touches || !e.touches.length) return;
+    e.preventDefault();
+    const t = e.touches[0];
+    dragMove(t.clientX, t.clientY);
+  }, { passive: false });
+
+  cv.addEventListener('touchend', () => { dragging = false; mouseX = -999; mouseY = -999; });
+  cv.addEventListener('touchcancel', () => { dragging = false; mouseX = -999; mouseY = -999; });
 
   function frame(ts) {
     requestAnimationFrame(frame);
